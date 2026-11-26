@@ -10,6 +10,8 @@ Welcome to my backend development learning repository. This repo tracks my journ
 *   [backend-4](./backend-4/) — Complete Product CRUD Operations
 *   [backend-5](./backend-5/) — Input Validation & Custom Error Handling
 *   [backend-6](./backend-6/) — Asynchronous Error Handling Wrapper
+*   [backend-7](./backend-7/) — Custom API Error Class (`apiError`)
+
 
 
 
@@ -127,6 +129,25 @@ Created a reusable utility function to automatically catch errors in asynchronou
 *   **Created Utils Folder (`utils/catchAsyncError.js`):** Built a reusable wrapper function that takes any async controller (`func`) and safely executes it with automatic error forwarding.
 *   **Eliminated Repetitive Code:** Replaced manual `try/catch` boilerplate inside controllers by wrapping route functions cleanly.
 ---
+
+### 7. Backend-7: Custom API Error Class
+Created a custom error class to standardize how API errors and HTTP status codes are structured across the backend.
+
+#### Core Concepts Learned:
+*   **Class Inheritance (`extends Error`):** Extending JavaScript's built-in `Error` class so custom errors keep standard error behaviors (like stack traces) while adding extra properties.
+*   **Standardized Error Responses:** Attaching custom HTTP status codes (like `400` or `404`) directly onto error objects so global error middleware can handle them consistently.
+
+#### What I Did:
+*   **Created Custom Error Utility (`utils/apiError.js`):** Built the `apiError` class accepting a custom `message` and HTTP `status` code.
+*   **Simplified Error Throwing:** Enabled controllers to throw clean, consistent error objects instead of manually writing `res.status().json()` responses repeatedly.
+
+#### How to Run:
+```bash
+cd backend-7
+npm install
+npm run dev
+```
+
 
 
 
