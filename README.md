@@ -11,6 +11,8 @@ Welcome to my backend development learning repository. This repo tracks my journ
 *   [backend-5](./backend-5/) — Input Validation & Custom Error Handling
 *   [backend-6](./backend-6/) — Asynchronous Error Handling Wrapper
 *   [backend-7](./backend-7/) — Custom API Error Class (`apiError`)
+*   [backend-8](./backend-8/) — Global Error Handling Middleware (`errorHandler`)
+
 
 
 
@@ -144,6 +146,24 @@ Created a custom error class to standardize how API errors and HTTP status codes
 #### How to Run:
 ```bash
 cd backend-7
+npm install
+npm run dev
+```
+
+### 8. Backend-8: Global Error Handling Middleware
+Built a centralized Express middleware to catch all forwarded errors and send consistent JSON error responses to the client.
+
+#### Core Concepts Learned:
+*   **Express Error-Handling Middleware:** A special middleware function with four parameters `(err, req, res, next)` that Express automatically runs whenever an error is passed to `next(err)`.
+*   **Default Fallback Values:** Assigning default values (`status = 500`, `message = "Internal Server Error"`) when destructuring error objects so unexpected server crashes still return a clean JSON response.
+
+#### What I Did:
+*   **Created Error Middleware (`middlewares/errorHandler.js`):** Built the `errorHandler` function to extract the status code and message from incoming errors and send a uniform `{ success: false, message }` response.
+*   **Centralized Error Responses:** Connected the final piece of the error-handling pipeline alongside `catchAsyncError` and `apiError`.
+
+#### How to Run:
+```bash
+cd backend-8
 npm install
 npm run dev
 ```
