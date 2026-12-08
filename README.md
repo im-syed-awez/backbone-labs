@@ -12,6 +12,8 @@ Welcome to my backend development learning repository. This repo tracks my journ
 *   [backend-6](./backend-6/) — Asynchronous Error Handling Wrapper
 *   [backend-7](./backend-7/) — Custom API Error Class (`apiError`)
 *   [backend-8](./backend-8/) — Global Error Handling Middleware (`errorHandler`)
+*   [backend-9](./backend-9/) — Production-Ready `src` Architecture & Complete Error Pipeline
+
 
 
 
@@ -167,6 +169,27 @@ cd backend-8
 npm install
 npm run dev
 ```
+
+### 9. Backend-9: Production-Ready `src` Architecture & Complete Error Pipeline
+Combined everything learned so far into a clean, scalable `src/` folder structure with full User CRUD operations and an end-to-end error handling pipeline.
+
+#### Core Concepts Learned:
+*   **`src` Folder Architecture:** Grouping all core application folders (`configs`, `controllers`, `middlewares`, `models`, `routes`, `utils`) inside a single `src/` directory to separate source code from root configuration files.
+*   **Middleware Execution Order:** Placing the global `errorHandler` middleware *after* all API routes in `app.js` so any error thrown inside a route gets caught properly.
+
+#### What I Did:
+*   **Organized Project Structure (`src/`):** Moved configs, models, controllers, routes, middlewares, and utilities into a clean, modular `src/` layout.
+*   **Built Complete User CRUD (`src/controllers/user.controller.js`):** Implemented create, read all, read details, update, and delete handlers for users.
+*   **Connected Full Error Pipeline:** Wrapped every async controller with `catchAsyncError`, threw custom errors using `apiError`, and handled all responses centrally through `app.use(errorHandler)`.
+*   **Configured Server Entry (`app.js`):** Connected JSON parsing, versioned user routes (`/api/v1/users`), database connection, and global error handling in one clean entry point.
+
+#### How to Run:
+```bash
+cd backend-9
+npm install
+npm run dev
+```
+
 
 
 
