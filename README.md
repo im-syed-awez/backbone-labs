@@ -151,7 +151,7 @@ cd backend-7
 npm install
 npm run dev
 ```
-
+---
 ### 8. Backend-8: Global Error Handling Middleware
 Built a centralized Express middleware to catch all forwarded errors and send consistent JSON error responses to the client.
 
@@ -169,7 +169,7 @@ cd backend-8
 npm install
 npm run dev
 ```
-
+---
 ### 9. Backend-9: Production-Ready `src` Architecture & Complete Error Pipeline
 Combined everything learned so far into a clean, scalable `src/` folder structure with full User CRUD operations and an end-to-end error handling pipeline.
 
