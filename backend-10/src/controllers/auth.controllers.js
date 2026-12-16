@@ -6,7 +6,7 @@ import jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../configs/env.js";
 
 export const handleCreateUser = catchAsyncError(async (req, res, next) => {
-    
+
     const { name, email, phone, password } = req.body;
     if (!name || !email || !phone || !password) {
         return next(new apiError("All Fields are required", 400));
@@ -40,3 +40,41 @@ export const handleCreateUser = catchAsyncError(async (req, res, next) => {
     });
 
 });
+
+export const handleUserLogin = catchAsyncError(async (req, res, next) => {
+    
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+        return next(new apiError("Email and Password is required to Login", 400));
+    };
+
+    const user = await Auth.findOne({ email });
+    if (!user) {
+        return next(new apiError("Invalid email or password try again", 400));
+    };
+
+    const validPassword = await bcrypt.compare(password, user.password);
+    if (!validPassword) {
+        return next(new apiError("Invalid email or password try again", 400));
+    };
+
+    if (email !== user.email && password !== user.password) {
+        return next(new apiError("User not found, You are not a registered User", 404));
+    };
+
+    const payload = { id: user_id };
+    const token = jwt.sign(payload, JWT_SECRET, { expiresIn: "1d" });
+
+    return res.status(200).cookie("token", token, {
+        httpOnly: true,
+        sameSite: "lax",
+        maxAge: 24 * 60 * 60 * 1000
+    }).json({
+        success: true,
+        message: `${user.name} Welcome Back...`,
+        user
+    });
+
+
+})
