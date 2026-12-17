@@ -75,6 +75,4 @@ export const handleUserLogin = catchAsyncError(async (req, res, next) => {
         message: `${user.name} Welcome Back...`,
         user
     });
-
-
 })
