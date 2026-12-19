@@ -1,10 +1,18 @@
 import express from "express";
-import { handleCreateUser } from "../controllers/auth.controllers.js";
+import {
+    handleCreateUser,
+    handleGetUserProfile,
+    handleUserLogin,
+    handleUserLogout
+} from "../controllers/auth.controllers.js";
 
 const router = express.Router();
 
 router.get("/", (req, res) => res.send({ Title: `Welcome to Auth API's` }));
 
 router.route("/register").post(handleCreateUser);
+router.route("/login").get(handleUserLogin);
+router.route("/profile").get(handleGetUserProfile);
+router.route("/logout").post(handleUserLogout);
 
 export default router;
