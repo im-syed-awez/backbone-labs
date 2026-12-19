@@ -92,3 +92,15 @@ export const handleGetUserProfile = catchAsyncError(async (req, res, next) => {
     });
  
 });
+
+export const handleUserLogout = catchAsyncError(async (req, res, next) => {
+    res.clearCookie("token", {
+        httpOnly: true,
+        sameSite: "lax"
+    });
+
+    return res.status(200).json({
+        success: true,
+        message: `Successfully logged out!`
+    });
+});
