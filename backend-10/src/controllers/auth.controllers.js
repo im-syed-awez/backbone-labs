@@ -63,7 +63,7 @@ export const handleUserLogin = catchAsyncError(async (req, res, next) => {
         return next(new apiError("User not found, You are not a registered User", 404));
     };
 
-    const payload = { id: user_id };
+    const payload = { id: user._id };
     const token = jwt.sign(payload, JWT_SECRET, { expiresIn: "1d" });
 
     return res.status(200).cookie("token", token, {
