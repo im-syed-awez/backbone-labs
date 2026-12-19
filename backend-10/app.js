@@ -9,6 +9,7 @@ const SERVER = PORT || 5000;
 app.use(express.json());
 
 app.use(errorHander);
+
 app.listen(SERVER, async () => {
     await db_Connection();
     console.log(`Server is running on http://localhost:${SERVER}`);

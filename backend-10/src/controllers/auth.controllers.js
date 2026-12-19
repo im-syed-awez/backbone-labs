@@ -75,4 +75,20 @@ export const handleUserLogin = catchAsyncError(async (req, res, next) => {
         message: `${user.name} Welcome Back...`,
         user
     });
-})
+});
+
+export const handleGetUserProfile = catchAsyncError(async (req, res, next) => {
+    const { id } = req.user;
+    const user = await Auth.findById(id);
+
+    if (!user) {
+        next(new apiError("Id is required to fetch user profile", 404));
+    };
+
+    return res.status(200).json({
+        success: true,
+        message: `${user.name} Welcome Back...`,
+        user
+    });
+ 
+});
