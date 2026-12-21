@@ -12,7 +12,7 @@ const router = express.Router();
 router.get("/", (req, res) => res.send({ Title: `Welcome to Auth API's` }));
 
 router.route("/register").post(handleCreateUser);
-router.route("/login").get(handleUserLogin);
+router.route("/login").post(handleUserLogin);
 router.route("/profile").get(authHandler, handleGetUserProfile);
 router.route("/logout").post(handleUserLogout);
 
