@@ -162,7 +162,7 @@ new apiError("User not found", 404) -> error middleware -> 404 JSON response
 
 ```mermaid
 flowchart LR
-    CT[Controller] -->|next(error)| AE[Async wrapper]
+    CT[Controller] -->|next error| AE[Async wrapper]
     AE --> GE[Global error middleware]
     GE --> J[Consistent JSON response]
 ```
