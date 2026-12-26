@@ -1,8 +1,9 @@
 {
-  "name": "backend-11",
+  "name": "Cloudinary-Img-Upload",
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "description": "In this folder we are going to practically write and moniter how cloudinary Image Upload actuallly takes place under the hood",
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon app.js"
