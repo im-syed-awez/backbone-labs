@@ -5,7 +5,7 @@ if (!DB_URI) {
     throw new Error(`Set Your Database string in .env variable`);
 };
 
-export const dbConnection = async () {
+export const dbConnection = async () => {
     try {
         await mongoose.connect(DB_URI)
             .then(() => console.log(`Database is connected`));
