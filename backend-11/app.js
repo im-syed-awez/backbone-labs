@@ -6,10 +6,14 @@ const SERVERPORT = PORT || 5000;
 
 
 app.use(express.json());
-
 app.use(urlencoded({
     limit: "10mb",
     extended: true
+}));
+
+app.use(fileUpload({
+    useTempFiles: true,
+    tempFileDir: "/temp/"
 }));
 
 const startServer = async () => {
