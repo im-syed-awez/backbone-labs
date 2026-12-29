@@ -110,8 +110,6 @@ npm run dev
 # or: npm start
 ```
 
-Note: the current `backend-4/app.js` uses `app.listten(...)`, a typo that prevents startup. It should be `app.listen(...)` before running this lab.
-
 ### 5. Input validation — `backend-5`
 
 **What it introduced:** Controller-level checks for required fields and IDs.
