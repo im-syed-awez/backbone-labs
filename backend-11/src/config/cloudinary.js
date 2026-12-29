@@ -1,8 +1,8 @@
 import { v2 as cloudinary } from "cloudinary";
 import {
     CLOUDINARY_CLOUD_NAME,
-  CLOUDINARY_API_KEY,
-  CLOUDINARY_API_SECRET,
+    CLOUDINARY_API_KEY,
+    CLOUDINARY_API_SECRET,
 } from "./env.js";
 
 cloudinary.config({
