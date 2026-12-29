@@ -7,11 +7,10 @@ const productSchema = new mongoose.Schema({
     },
     price: {
         type: String,
-        require: [true, "Product Name is require"]
+        require: [true, "Product Price is require"]
     },
     details: {
-        type: String,
-        require: [true, "Product Name is require"]
+        type: String
     },
     images: [{
         url: { type: String },
