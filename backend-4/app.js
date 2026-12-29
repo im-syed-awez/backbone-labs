@@ -22,7 +22,7 @@ app.use("/api/v1/products", productRouter);
 5. http://localhost:8000/api/v1/products/delete/:id
 */ 
 
-app.listten(SERVER, () => {
+app.listen(SERVER, () => {
     dbConnection();
     console.log(`Server is running on http://localhost:${SERVER}`);
 });
