@@ -36,3 +36,14 @@ export const handleProductRegister = catchAsyncError(async (req, res, next) => {
     });
 
 });
+
+export const handleGetAllProducts = catchAsyncError(async (req, res, next) => {
+    const products = await Product.find();
+    return res.status(200).json({
+        success: true,
+        count: products.length,
+        message: products.length === 0 ? "Product Not Found, 404" : "Products Fetched Successfully",
+        products
+    });
+});
+
