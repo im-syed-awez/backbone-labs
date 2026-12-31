@@ -47,3 +47,16 @@ export const handleGetAllProducts = catchAsyncError(async (req, res, next) => {
     });
 });
 
+export const handleGetProduct = catchAsyncError(async (req, res, next) => {
+    const { id } = req.params;
+    const product = await Product.findById(id);
+    
+    if (!product) {
+        return next(new apiError("Product Not Found", 404));
+    };
+
+    return res.status(200).json({
+        success: true,
+        product
+    });
+});
