@@ -233,18 +233,6 @@ npm run dev
 # or: npm start
 ```
 
-The protected middleware reads `req.cookies.token`. The current [backend-10/app.js](./backend-10/app.js) does not mount `cookie-parser`; add `cookieParser()` middleware to it before auth routes for the profile/logout cookie flow to work:
-
-```js
-import cookieParser from "cookie-parser";
-
-app.use(express.json());
-app.use(cookieParser());
-app.use("/api/v1/auths", authRouter);
-```
-
-The login route is currently `GET` although login normally uses `POST`.
-
 ## Clone the repository
 
 ```bash
