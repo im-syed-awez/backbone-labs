@@ -42,7 +42,7 @@ export const handleGetAllProducts = catchAsyncError(async (req, res, next) => {
     return res.status(200).json({
         success: true,
         count: products.length,
-        message: products.length === 0 ? "Product Not Found, 404" : "Products Fetched Successfully",
+        message: products.length === 0 ? "Product Not Found: 404" : "Products Fetched Successfully",
         products
     });
 });
